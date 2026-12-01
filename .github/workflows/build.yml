@@ -26,6 +26,9 @@ jobs:
 
       - name: Install Android SDK packages
         run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls -la "$ANDROID_HOME/cmdline-tools"
+          sdkmanager --version
           sdkmanager --install "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Setup Gradle
@@ -56,3 +59,4 @@ jobs:
           name: hamrah-konkur-release
           path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
+
